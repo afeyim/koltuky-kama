@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Profesyonel koltuk yıkama hizmeti - Evinizde, iş yerinizde. Uygun fiyat, hızlı randevu, yerinde temizlik.">
+        <title>Koltuk Yıkama - Profesyonel Temizlik Hizmeti | Yerinde Koltuk Yıkama</title>
+        <link rel="icon" href="/favicon.ico">
+        <meta property="og:title" content="Koltuk Yıkama - Profesyonel Temizlik Hizmeti">
+        <meta property="og:description" content="Yerinde koltuk yıkama, hızlı randevu ve uygun fiyat. WhatsApp'tan hemen sipariş verin.">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="tr_TR">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Koltuk Yıkama</h1>
+            </div>
+            <nav class="nav">
+                <a href="#order">Sipariş Ver</a>
+                <a href="#reviews">Yorumlar</a>
+                <a href="#contact">İletişim</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Profesyonel Koltuk Yıkama Hizmeti</h2>
+            <p class="hero-subtitle">Evinizde veya iş yerinizde, koltuklarınızı yeniden canlandırın</p>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="services">
+        <div class="container">
+            <h2 class="section-title">Koltuk Sayısı Seçin</h2>
+            <p class="section-subtitle">Kaç koltuk yıkanacak? Fiyat otomatik hesaplanır.</p>
+            
+            <div class="sofa-counter-section">
+                <div class="sofa-counter-card">
+                    <div class="sofa-icon">🛋️</div>
+                    <h3>Koltuk Sayısı</h3>
+                    <p class="price-per-unit">Koltuk başına: <span id="price-per-sofa">₺500</span></p>
+                    <div class="quick-select-buttons">
+                        <button class="quick-btn" onclick="setSofaCount(1)">1</button>
+                        <button class="quick-btn" onclick="setSofaCount(2)">2</button>
+                        <button class="quick-btn" onclick="setSofaCount(3)">3</button>
+                        <button class="quick-btn" onclick="setSofaCount(5)">5</button>
+                    </div>
+                    <div class="counter-controls">
+                        <button class="counter-btn" id="decrease-btn" onclick="changeSofaCount(-1)">−</button>
+                        <input type="number" id="sofa-count" value="0" min="0" max="50" readonly>
+                        <button class="counter-btn" id="increase-btn" onclick="changeSofaCount(1)">+</button>
+                    </div>
+                    <div class="sofa-total">
+                        <span>Toplam: </span>
+                        <span id="sofa-total-price">₺0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ek Bilgiler -->
+            <div class="order-form">
+                <div class="form-field">
+                    <label for="customer-name">Ad Soyad <span class="required">*</span></label>
+                    <input type="text" id="customer-name" placeholder="Adınız ve soyadınız" required>
+                </div>
+                <div class="form-field">
+                    <label for="customer-phone">Telefon <span class="required">*</span></label>
+                    <input type="tel" id="customer-phone" placeholder="05XX XXX XX XX" required>
+                </div>
+                <div class="form-field">
+                    <label for="room-count">Oda Sayısı</label>
+                    <input type="number" id="room-count" min="1" max="20" placeholder="Örn: 1" value="1">
+                </div>
+                <div class="form-field">
+                    <label for="stain-type">Leke Türü</label>
+                    <select id="stain-type">
+                        <option value="Yok/Standart">Yok / Standart</option>
+                        <option value="Yemek/İçecek">Yemek / İçecek</option>
+                        <option value="Evcil Hayvan">Evcil Hayvan</option>
+                        <option value="Küf/İnatçı">Küf / İnatçı</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="appointment-date">Randevu Tarihi <span class="required">*</span></label>
+                    <input type="date" id="appointment-date" required>
+                </div>
+                <div class="form-field">
+                    <label for="appointment-time">Randevu Saati</label>
+                    <select id="appointment-time">
+                        <option value="Belirtilmedi">Seçiniz</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+               <div class="form-field">
+               <label for="district">İlçe <span class="required">*</span></label>
+  <select id="district" required>
+    <option value="">Seçiniz</option>
+    <option value="ilkadim">İlkadım</option>
+    <option value="atakum">Atakum</option>
+    <option value="canik">Canik</option>
+    <option value="tekkekoy">Tekkeköy</option>
+    <option value="19mayis">19 Mayıs</option>
+    <option value="alacam">Alaçam</option>
+    <option value="asarcik">Asarcık</option>
+    <option value="ayvacik">Ayvacık</option>
+    <option value="bafra">Bafra</option>
+    <option value="carsamba">Çarşamba</option>
+    <option value="havza">Havza</option>
+    <option value="kavak">Kavak</option>
+    <option value="ladik">Ladik</option>
+    <option value="salipazari">Salıpazarı</option>
+    <option value="terme">Terme</option>
+    <option value="vezirkopru">Vezirköprü</option>
+    <option value="yakakent">Yakakent</option>
+  </select>
+</div>
+
+<div class="form-field form-wide">
+  <label for="address">Adres</label>
+  <textarea id="address" rows="2" placeholder="Detaylı adresinizi yazın"></textarea>
+</div>
+                <div class="form-field form-wide">
+                    <label for="notes">Özel Notlar / İstekler</label>
+                    <textarea id="notes" rows="2" placeholder="Varsa özel isteklerinizi belirtin"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="coupon">İndirim Kodu</label>
+                    <input type="text" id="coupon" placeholder="Örn: YENI20">
+                    <small class="coupon-hint">Geçerli kodlar: Belirtilmedi</small>
+                </div>
+                <div class="form-hint">Minimum servis ücreti: <strong>₺500</strong> | <span class="required">*</span> Zorunlu alanlar</div>
+            </div>
+
+            <!-- Price Calculator -->
+            <div class="calculator-section">
+                <h3 class="calculator-title">Sipariş Özeti</h3>
+                <div id="selected-services" class="selected-services">
+                    <div class="order-summary-item">
+                        <div class="order-item-info">
+                            <span class="order-item-icon">🛋️</span>
+                            <div>
+                                <span class="order-item-name">Koltuk Yıkama</span>
+                                <span class="order-item-details" id="order-details">0 koltuk</span>
+                            </div>
+                        </div>
+                        <span class="order-item-price" id="order-item-price">₺0</span>
+                    </div>
+                </div>
+                <div class="price-summary">
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>Ara Toplam:</span>
+                            <span id="subtotal-price">₺0</span>
+                        </div>
+                        <div class="price-row" id="discount-row" style="display:none;">
+                            <span>İndirim:</span>
+                            <span id="discount-amount" class="discount-text">-₺0</span>
+                        </div>
+                        <div class="price-row" id="min-fee-row" style="display:none;">
+                            <span>Minimum Ücret:</span>
+                            <span id="min-fee-amount" class="min-fee-text">₺500</span>
+                        </div>
+                    </div>
+                    <div class="total-price">
+                        <span class="total-label">Toplam Fiyat:</span>
+                        <span id="total-price" class="total-amount">₺0</span>
+                    </div>
+                    <div id="price-note" class="price-note" style="display:none;">Minimum servis ücreti uygulanmıştır.</div>
+                </div>
+                <button id="order-button" class="order-button" disabled>
+                    <span>📱 WhatsApp ile Sipariş Ver</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Müşteri Yorumları</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Harika bir deneyim! Koltuklarımız tertemiz oldu. Çok profesyonel ve hızlı hizmet."</p>
+                    <div class="review-author">
+                        <strong>Ahmet Yılmaz</strong>
+                        <span>Ev Sahibi</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Ofisimizdeki tüm koltukları yıkattık. Mükemmel sonuç! Kesinlikle tavsiye ederim."</p>
+                    <div class="review-author">
+                        <strong>Zeynep Demir</strong>
+                        <span>İşletme Sahibi</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Koltuklarımız yeni gibi oldu. Fiyatlar çok uygun ve hizmet kalitesi mükemmel!"</p>
+                    <div class="review-author">
+                        <strong>Mehmet Kaya</strong>
+                        <span>Müşteri</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Evinizde hizmet vermeleri çok pratik. Koltuklarımız tertemiz, çok memnun kaldık."</p>
+                    <div class="review-author">
+                        <strong>Ayşe Öztürk</strong>
+                        <span>Ev Hanımı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>E-posta</h3>
+                    <a href="mailto:info@koltukyikama.com">info@koltukyikama.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/905454320060" target="_blank">+90 545 432 00 60</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Adres</h3>
+                    <p>Samsun, Türkiye</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🕒</div>
+                    <h3>Çalışma Saatleri</h3>
+                    <p>Pazartesi - Cuma: 09:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Koltuk Yıkama. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Koltuk Yıkama",
+      "image": "",
+      "telephone": "+90 545 432 00 60",
+      "email": "",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "İstanbul",
+        "addressCountry": "TR"
+      },
+      "areaServed": "İstanbul",
+      "url": "",
+      "priceRange": "₺₺"
+    }
+    </script>
+    <!-- Google Analytics (gtag.js) - kendi ölçüm kimliğinizle güncelleyin -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXX');
+    </script> -->
+    <script src="script.js"></script>
+</body>
+</html>
+
